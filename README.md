@@ -1,9 +1,7 @@
 # StockKnight
 
 A Stockfish-style engine for **Maki** and an online platform to play and evaluate games.
-Maki is chess on a 6×6 board with one big twist: each side keeps two pawns, a rook and a bishop
-in reserve and, instead of moving, may drop one onto any empty square. A drop can attack, block
-a check or give mate out of nowhere, and since stalemate wins too, every game is sharp.
+Maki uses all pieces in chess, but on a 6x6 board. Both sides start with two pawns, a rook and a bishop in reserve. On any turn, instead of moving, you can drop one onto any empty square. Have fun!
 
 **Play Maki in your browser: https://ilovespectraltheorem.github.io/stockknight/**
 (the website and the Stockhorse engine with the G25 network; how it is published:

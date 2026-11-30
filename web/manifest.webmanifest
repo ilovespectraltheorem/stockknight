@@ -1,7 +1,7 @@
 {
   "name": "Maki",
   "short_name": "Maki",
-  "description": "Maki uses all pieces in chess, but on a 6×6 board. Both sides start with two pawns, a rook and a bishop in reserve. On any turn, instead of moving, you can drop one onto any empty square. Have fun!",
+  "description": "Maki uses all pieces in chess, but on a 6x6 board. Both sides start with two pawns, a rook and a bishop in reserve. On any turn, instead of moving, you can drop one onto any empty square. Have fun!",
   "id": "./",
   "start_url": "./",
   "scope": "./",
