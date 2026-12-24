@@ -236,6 +236,11 @@ main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
 .drag-ghost { position: fixed; pointer-events: none; z-index: 50; transform: translate(-50%, -50%); }
 .drag-ghost .piece { width: 100%; height: 100%; }
 .sq.dragging .piece { opacity: 0.3; }
+/* Pass and play: the far player's pieces and bar face them, so the board never turns.
+   `rotate` composes with the drop animation's `transform`. */
+.board.face-b .piece.pb, .drag-ghost.face-b .piece.pb,
+.board.face-w .piece.pw, .drag-ghost.face-w .piece.pw { rotate: 180deg; }
+.player-bar.face-off { rotate: 180deg; }
 .board .arrow-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
 
 .piece .b { fill: var(--pc-body); stroke: var(--pc-line); stroke-width: 3; stroke-linejoin: round; }
