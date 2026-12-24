@@ -204,6 +204,7 @@
       this.onMove = opts.onMove || (() => {});
       this.pos = new Position();
       this.flipped = false;
+      this.faceOff = false; // pass and play: the far player's pieces point toward them
       this.lastMove = 0;
       this.movable = null; // color the user may move, or null
       this.selected = null; // { sq } or { drop: type }
@@ -260,6 +261,9 @@
       }
       html.push(this.arrowSvg());
       this.el.innerHTML = html.join('');
+      const far = this.flipped ? 'w' : 'b';
+      this.el.classList.toggle('face-w', !!this.faceOff && far === 'w');
+      this.el.classList.toggle('face-b', !!this.faceOff && far === 'b');
       // A drop that was just played lands with a bounce and a ripple. The board redraws often
       // (selections, engine lines), so a redraw mid-landing picks the animation up where it was.
       const key = this.lastMove && moveDrop(this.lastMove) ? `${this.lastMove}:${pos.undo.length}:${pos.hashLo}` : '';
@@ -345,7 +349,7 @@
       const rect = this.el.getBoundingClientRect();
       const size = rect.width / 6;
       const ghost = document.createElement('div');
-      ghost.className = 'drag-ghost';
+      ghost.className = this.faceOff ? `drag-ghost face-${this.flipped ? 'w' : 'b'}` : 'drag-ghost';
       ghost.style.width = ghost.style.height = `${size * 0.95}px`;
       const code = this.pos.board[sq];
       ghost.innerHTML = pieceSvg(LETTERS[code & 7], code >> 3 ? 'b' : 'w');
@@ -558,7 +562,9 @@
         if (!this.coach) this.coach = new Coach.CoachPanel({ $, pieceSvg });
         this.coach.reset();
       }
-      this.flipped = opts.mode === 'pve' ? humanColor === BLACK : this.pos.side === BLACK;
+      // Pass and play keeps White at the bottom: the two players sit across the board, and
+      // Black's pieces and bar face Black, so nothing needs to turn between moves.
+      this.flipped = opts.mode === 'pve' && humanColor === BLACK;
       $('#sharePanel').hidden = true;
       this.render();
       this.maybeEngine();
@@ -633,7 +639,6 @@
       this.dropSel = null;
       this.hintArrows = [];
       if (this.coach && this.game.coach) this.coach.offer(Coach.afterMove(this.pos, this.game.humanColor, this.game.moves));
-      if (this.game.mode === 'local') this.flipped = this.pos.side === BLACK;
       const res = statusToResult(this.pos.status());
       if (res && !this.game.result) this.finish(res);
       this.render();
@@ -705,7 +710,6 @@
       g.result = null;
       this.hintArrows = [];
       this.pos = buildPosition(g.startFen, g.moves);
-      if (g.mode === 'local') this.flipped = this.pos.side === BLACK;
       this.render();
       if (this.showEval) this.updateEval();
       this.maybeEngine();
@@ -785,7 +789,9 @@
       if (!this.game) return;
       const g = this.game;
       const lastMove = g.moves.length ? this.lastMoveCode() : 0;
-      this.board.set({ pos: this.pos, flipped: this.flipped, lastMove, movable: this.movableColor(), badge: null, arrows: this.hintArrows || [] });
+      const faceOff = g.mode === 'local';
+      this.board.set({ pos: this.pos, flipped: this.flipped, faceOff, lastMove, movable: this.movableColor(), badge: null, arrows: this.hintArrows || [] });
+      $('#barTop').classList.toggle('face-off', faceOff);
       this.renderBars();
       this.renderMoves();
       this.renderStatus();
